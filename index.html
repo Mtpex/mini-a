@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un regalito para ti ❤️</title>
+    <style>
+        /* --- ESTILOS GENERALES (CSS) --- */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            background-color: #fff0f5; /* Rosa muy pálido de fondo */
+            color: #333;
+            padding: 20px; 
+            margin: 0;
+        }
+
+        h1 { color: #d6336c; margin-bottom: 10px; }
+        .subtitulo { color: #666; font-size: 1.1em; margin-bottom: 30px; }
+
+        .contenedor {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Estilo para los mensajes DESBLOQUEADOS (tarjetas blancas) */
+        .mensaje { 
+            display: none; /* Oculto por defecto, JS lo muestra */
+            background: white; 
+            padding: 25px; 
+            border-radius: 20px; 
+            margin-top: 25px; 
+            box-shadow: 0 10px 25px rgba(214, 51, 108, 0.1); 
+            border-bottom: 4px solid #d6336c;
+            overflow: hidden; /* Para las esquinas redondeadas de la imagen */
+        }
+
+        /* Estilo para las IMÁGENES dentro de los mensajes */
+        .mensaje img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .mensaje h2 { color: #d6336c; margin-top: 0; }
+        .mensaje p { line-height: 1.6; font-size: 1.05em; color: #555; }
+
+        /* Estilo para los mensajes BLOQUEADOS (tarjetas de espera) */
+        .bloqueado { 
+            background: #ffe6ea; /* Rosa suave */
+            padding: 25px; 
+            border-radius: 20px; 
+            margin-top: 25px; 
+            color: #b76e79; 
+            font-style: italic;
+            border: 2px dashed #d6336c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bloqueado .icono-espera {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>HODA MI AMORCITOOOO 💌</h1>
+        <p class="subtitulo">La distancia de estos días se me hará más corta sabiendo que te dejo este pedacito de mí aquí contigo. 
+            Mi intención es que lo abras cada día y que, al hacerlo, sientas que sigo ahí a tu lado, 
+            pensándote en cada momento hasta mi regreso (se q son casi dos dias nomas pero igual se q me vas a extrañar
+        y quise dejarte esto como mi regalito, pa q no me estañes) </p>
+
+        <div id="mensajeDia1" class="mensaje">
+            <img src="amor.jpg" alt="Nuestra Foto Día 1">
+            
+            <h2>Día 1: Mi primer día sin ti 🥺</h2>
+            <p>Hola mi vida. Apenas me fui y ya siento que me falta algo, y ese algo eres tú. Sé que son solo un par de días y que el tiempo se pasa volando, pero quería dejarte este mensajito para que al despertarte sepas que eres mi primer pensamiento. Te extrañARE muchísimo, cuídate hoy y recuerda lo mucho que te amo. ¡Ya falta un día menos para volver a verte
+                recuerda q te amo mucho mi amor, q eres una gran mujer, que apesar de todo me ama y comprende y esta a mi lado, te amo mi amor q te vaya super bien
+                en tu dia, con mucho cariño tu niño lindo beshitooos te amooo nos vemos mañana a q se abra el mensaje jsjsjs muak beshitos.
+            </p>
+        </div>
+        <div id="bloqueadoDia1" class="bloqueado">
+            <div class="icono-espera">😭</div>
+            <div>Aún no es el momento, amor. ¡Ten un poquito de paciencia para leer esto!❤️</div>
+        </div>
+
+
+        <div id="mensajeDia2" class="mensaje">
+            <img src="amor2.jpg" alt="Nuestra Foto Día 2">
+
+            <h2>Día 2: Ya casi regreso ✨</h2>
+            <p>¡Buenos días, hermosa! ¿Ves? Ya pasó el primer día. Hoy me desperté con una sonrisa porque séque  ya falta muy poco para poder contarte todo. Gracias por estar siempre conmigo, incluso a la distancia. Estos días lejos me sirven para darme cuenta, aún más, de lo afortunado que soy de tenerte. Te amo, 
+                ¡nos vemos muy pronto! mi amor beshitoooos muak muaaaaak te estaño demashiado la veldad ojala llegue pronto y contarte la falta q me hiceiron 
+            tus mensajes 🥺🥺🥺</p>
+        </div>
+        <div id="bloqueadoDia2" class="bloqueado">
+            <div class="icono-espera">💗</div>
+            <div>Shhh... esta sorpresa se está preparando. Vuelve a revisar mañana mi amor. ✨</div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- LÓGICA DE FECHAS (JAVASCRIPT) ---
+
+    
+        const diaDesbloqueo1 = 8; // Día que se abre el mensaje 1
+        const diaDesbloqueo2 = 9; // Día que se abre el mensaje 2
+
+        // Obtener la fecha de HOY
+        const fechaActual = new Date();
+        const diaHoy = fechaActual.getDate(); 
+
+        // Función para mostrar un mensaje y ocultar su bloqueado
+        function desbloquear(idMensaje, idBloqueado) {
+            document.getElementById(idMensaje).style.display = 'block';
+            document.getElementById(idBloqueado).style.display = 'none';
+        }
+
+        // --- COMPROBACIONES ---
+
+        // Lógica Día 1: Si hoy es igual o mayor al día 1
+        if (diaHoy >= diaDesbloqueo1) {
+            desbloquear('mensajeDia1', 'bloqueadoDia1');
+        }
+        
+        // Lógica Día 2: Si hoy es igual o mayor al día 2
+        if (diaHoy >= diaDesbloqueo2) {
+            desbloquear('mensajeDia2', 'bloqueadoDia2');
+        }
+    </script>
+
+</body>
+</html>
